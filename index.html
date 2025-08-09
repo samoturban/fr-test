@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zábavný francouzský kvíz (10 otázek)</title>
+<style>
+  body { font-family: sans-serif; padding: 20px; background: #f0f4f8; }
+  h1 { text-align: center; }
+  .question { margin-bottom: 20px; padding: 15px; background: white; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+  .options button { display: block; width: 100%; margin: 5px 0; padding: 10px; border-radius: 5px; border: 1px solid #ccc; background: #f9f9f9; cursor: pointer; }
+  .options button.correct { background-color: #c8e6c9; }
+  .options button.wrong { background-color: #ffcdd2; }
+  #result { font-size: 1.2em; text-align: center; margin-top: 20px; }
+</style>
+</head>
+<body>
+
+<h1>Interaktivní test z francouzštiny</h1>
+<div id="quiz"></div>
+<div id="result"></div>
+
+<script>
+const questions = [
+  { q: "Co znamená výraz 'les poignées d'amour'?", o: ["úchyty na kole", "boky lásky", "svatební prstýnky"], a: 1 },
+  { q: "Doplň: Ils vont ___ Paris et ensuite ___ Italie.", o: ["à / en", "en / à", "au / en"], a: 0 },
+  { q: "Je ___ à 7 heures (se réveiller).", o: ["me réveille", "me réveilles", "m' réveil"], a: 0 },
+  { q: "Která věta má imparfait jako pozadí?", o: ["Quand il est arrivé, je lisais un livre.", "Hier, j'ai lisais un livre."], a: 0 },
+  { q: "Zápor: Je ___ mange ___ légumes.", o: ["ne ... pas de", "ne ... pas des"], a: 0 },
+  { q: "C'est ___ idée et pas ___ !", o: ["ma / la tienne", "mon / le tien"], a: 0 },
+  { q: "Je parle ___ mes parents tous les jours.", o: ["leur", "les"], a: 0 },
+  { q: "Ce soir, nous ___ au cinéma.", o: ["allons", "irons"], a: 0 },
+  { q: "Co znamená 'actuellement'?", o: ["aktuálně", "vlastně"], a: 0 },
+  { q: "Il pousse un coup de gueule contre le sexisme.", o: ["kritizuje", "mlčí"], a: 0 }
+];
+
+let score = 0;
+const quizDiv = document.getElementById('quiz');
+const resultDiv = document.getElementById('result');
+
+function loadQuiz(){
+  quizDiv.innerHTML = '';
+  questions.forEach((question, idx) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'question';
+    qDiv.innerHTML = `<strong>${idx+1}. ${question.q}</strong>`;
+    const optsDiv = document.createElement('div');
+    optsDiv.className = 'options';
+    question.o.forEach((opt, i) => {
+      const btn = document.createElement('button');
+      btn.textContent = opt;
+      btn.onclick = () => {
+        if(i === question.a){
+          btn.classList.add('correct');
+          score++;
+        } else {
+          btn.classList.add('wrong');
+        }
+        Array.from(optsDiv.children).forEach(b => b.disabled = true);
+        if(idx === questions.length-1){
+          resultDiv.textContent = `Výsledek: ${score} / ${questions.length}`;
+        }
+      };
+      optsDiv.appendChild(btn);
+    });
+    qDiv.appendChild(optsDiv);
+    quizDiv.appendChild(qDiv);
+  });
+}
+
+loadQuiz();
+</script>
+
+</body>
+</html>
